@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>EP-200-AR Roadmap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an engineering-drawing title block up top, then "this week", reading, phase strip, and the full task sheet by phase. */
+:root{
+  --paper:#f4f5f7; --sheet:#ffffff; --ink:#18202c; --ink-2:#4a5566; --rule:#d5dae2; --rule-2:#e8ebf0;
+  --argon:#8c3aa6; --argon-soft:#f3e8f7;
+  --ok:#2f7d4f; --ok-soft:#e5f3ea; --late:#b8432a; --late-soft:#fbeae5; --gate:#a86a00; --gate-soft:#fbf1dc;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11151c; --sheet:#171c25; --ink:#e7eaf0; --ink-2:#a2acbb; --rule:#2b3240; --rule-2:#222834;
+  --argon:#d79cec; --argon-soft:#2c2035;
+  --ok:#6fcf97; --ok-soft:#173226; --late:#f0896d; --late-soft:#3a1f19; --gate:#f0bd5c; --gate-soft:#36290f;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11151c; --sheet:#171c25; --ink:#e7eaf0; --ink-2:#a2acbb; --rule:#2b3240; --rule-2:#222834;
+  --argon:#d79cec; --argon-soft:#2c2035;
+  --ok:#6fcf97; --ok-soft:#173226; --late:#f0896d; --late-soft:#3a1f19; --gate:#f0bd5c; --gate-soft:#36290f;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:.01em;text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.55rem;text-transform:uppercase;letter-spacing:.04em}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.label{font-family:var(--f-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+a{color:var(--argon)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--argon);outline-offset:2px}
+
+/* Title block */
+.tb{background:var(--sheet);border:1.5px solid var(--ink);display:grid;grid-template-columns:1fr auto}
+.tb-main{padding:16px 18px;display:flex;flex-direction:column;gap:6px;border-right:1.5px solid var(--ink);min-width:0}
+.tb-main h1{font-size:clamp(2rem,7vw,3rem);font-weight:700;text-transform:uppercase}
+.tb-main p{margin:0;color:var(--ink-2);max-width:60ch}
+.tb-side{display:grid;grid-template-rows:repeat(3,auto)}
+.tb-cell{padding:8px 14px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center;min-width:120px}
+.tb-cell:last-child{border-bottom:0}
+.tb-cell b{font-family:var(--f-mono);font-weight:500;font-size:.95rem}
+.tb-foot{grid-column:1/-1;border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr)}
+.tb-foot div{padding:10px 14px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:2px;min-width:0}
+.tb-foot div:last-child{border-right:0}
+.tb-foot b{font-family:var(--f-display);font-size:1.8rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.tb-foot b small{font-size:.9rem;color:var(--ink-2);font-weight:500}
+@media (max-width:620px){
+  .tb{grid-template-columns:1fr}.tb-main{border-right:0;border-bottom:1.5px solid var(--ink)}
+  .tb-side{grid-template-columns:repeat(3,1fr);grid-template-rows:auto}.tb-cell{border-bottom:0;border-right:1px solid var(--rule);min-width:0}.tb-cell:last-child{border-right:0}
+  .tb-foot{grid-template-columns:repeat(2,1fr)}.tb-foot div:nth-child(2){border-right:0}.tb-foot div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+}
+.sync{font-size:.8rem;color:var(--ink-2)}
+.sync.warn{color:var(--late)}
+
+/* Sections */
+.sec{display:flex;flex-direction:column;gap:12px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+.panel{background:var(--sheet);border:1px solid var(--rule)}
+
+/* Task rows */
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:28px 64px 1fr;gap:10px;align-items:start;padding:10px 12px;border-bottom:1px solid var(--rule-2)}
+.row:last-child{border-bottom:0}
+.chk{-webkit-appearance:none;appearance:none;width:24px;height:24px;min-width:24px;border:2px solid var(--ink-2);background:var(--sheet);border-radius:4px;cursor:pointer;display:grid;place-items:center;padding:0;margin:0;margin-top:1px;box-shadow:none}
+.chk svg{width:14px;height:14px;opacity:0}
+.row.done .chk{background:var(--ok);border-color:var(--ok)}
+.row.done .chk svg{opacity:1}
+.row.done .chk svg path{stroke:var(--sheet)}
+.date{font-family:var(--f-mono);font-size:.8rem;color:var(--ink-2);padding-top:2px;font-variant-numeric:tabular-nums}
+.body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.title{font-weight:500}
+.row.done .title{text-decoration:line-through;text-decoration-color:var(--ink-2);color:var(--ink-2)}
+.note{font-size:.85rem;color:var(--ink-2)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.tag{font-family:var(--f-mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.06em;padding:1px 6px;border:1px solid currentColor;border-radius:2px}
+.tag.gate{color:var(--gate);background:var(--gate-soft)}
+.tag.due{color:var(--late);background:var(--late-soft)}
+.tag.read{color:var(--argon);background:var(--argon-soft)}
+.tag.est{color:var(--ink-2)}
+.tag.late{color:var(--sheet);background:var(--late);border-color:var(--late)}
+.row.k-gate{background:var(--gate-soft)}
+.row.overdue .date{color:var(--late);font-weight:500}
+.empty{padding:14px 12px;color:var(--ink-2);font-size:.9rem}
+.sub{font-family:var(--f-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);padding:8px 12px;background:var(--paper);border-bottom:1px solid var(--rule-2)}
+
+/* Reading */
+.reading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.reading>div{padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.reading>div:first-child{border-right:1px solid var(--rule)}
+@media (max-width:620px){.reading{grid-template-columns:1fr}.reading>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+.pg{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pg input{font-family:var(--f-display);font-size:2.2rem;font-weight:600;width:4.2ch;padding:0 4px;border:0;border-bottom:2px solid var(--argon);background:transparent;color:var(--ink);font-variant-numeric:tabular-nums}
+.pg span{font-family:var(--f-display);font-size:1.4rem;color:var(--ink-2)}
+.bar{height:8px;background:var(--rule-2);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--argon)}
+.bar em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.small{font-size:.85rem;color:var(--ink-2);margin:0}
+
+/* Phase strip */
+.strip{display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));gap:0;overflow-x:auto;border:1px solid var(--rule);background:var(--sheet)}
+.ph{padding:12px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;background:transparent;border-top:0;border-bottom:0;border-left:0}
+.ph:last-child{border-right:0}
+.ph.now{background:var(--argon-soft);box-shadow:inset 0 3px 0 var(--argon)}
+.ph h3{font-size:1.2rem}
+.ph .bar{height:5px}
+.ph .gate{font-size:.78rem;color:var(--ink-2);line-height:1.3}
+
+/* Filters */
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;padding:5px 10px;border:1px solid var(--rule);background:var(--sheet);cursor:pointer;border-radius:2px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+
+.phase-block{scroll-margin-top:12px}
+.phase-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px;border-bottom:1px solid var(--rule)}
+.phase-title h3{font-size:1.35rem}
+
+/* Deadlines */
+.dl{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:10px 12px;border-bottom:1px solid var(--rule-2)}
+.dl:last-child{border-bottom:0}
+.dl .when{font-family:var(--f-mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+.dl .when small{display:block;color:var(--ink-2)}
+.callout{border-left:3px solid var(--gate);background:var(--gate-soft);padding:10px 14px;font-size:.9rem}
+.callout p{margin:0 0 6px}.callout p:last-child{margin:0}
+.req{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:10px 12px;border-bottom:1px solid var(--rule-2);align-items:start}
+.req:last-child{border-bottom:0}
+.pill{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:2px;justify-self:start;border:1px solid currentColor;white-space:nowrap}
+.pill.done{color:var(--ok);background:var(--ok-soft)}
+.pill.prog{color:var(--argon);background:var(--argon-soft)}
+.pill.plan{color:var(--ink-2)}
+.pill.gap{color:var(--late);background:var(--late-soft)}
+.pill.later{color:var(--gate);background:var(--gate-soft)}
+.req .links{font-family:var(--f-mono);font-size:.72rem;color:var(--ink-2)}
+.src{font-size:.82rem;color:var(--ink-2);display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
+</style>
+
+<div class="wrap">
+
+  <header class="tb">
+    <div class="tb-main">
+      <span class="label">Solo project · Electric propulsion</span>
+      <h1>200 W argon Hall thruster</h1>
+      <p>Permanent-magnet thruster, feed system and torsional thrust stand. Target: stable argon discharge before grad applications close in December 2027.</p>
+      <span class="sync" id="sync">Loading saved progress…</span>
+    </div>
+    <div class="tb-side">
+      <div class="tb-cell"><span class="label">Dwg no.</span><b>EP-200-AR</b></div>
+      <div class="tb-cell"><span class="label">Drawn</span><b>Walter · FIU ME</b></div>
+      <div class="tb-cell"><span class="label">Today</span><b id="today">—</b></div>
+    </div>
+    <div class="tb-foot">
+      <div><span class="label">Complete</span><b id="pct">0<small>%</small></b></div>
+      <div><span class="label">Current phase</span><b id="curPhase" style="font-size:1.3rem">—</b></div>
+      <div><span class="label">To first ignition</span><b id="dIgn">—</b></div>
+      <div><span class="label">To first grad deadline</span><b id="dGrad">—</b></div>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="h-week">
+    <div class="sec-head"><h2 id="h-week">This week</h2><span class="label" id="weekRange"></span></div>
+    <div class="panel rows" id="week"><div class="empty">Loading your tasks… If this stays empty, open the tracker from its card in the chat rather than a file preview.</div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-read">
+    <div class="sec-head"><h2 id="h-read">Goebel &amp; Katz</h2><span class="label">Fundamentals of Electric Propulsion</span></div>
+    <div class="panel reading">
+      <div>
+        <label class="label" for="page">Current page</label>
+        <div class="pg"><input id="page" type="number" min="0" max="493" inputmode="numeric" value="20"><span>/ 493</span></div>
+        <div class="bar" aria-hidden="true"><i id="pgBar" style="width:4%"></i><em id="pgPace" style="left:0"></em></div>
+        <p class="small" id="pgNote"></p>
+      </div>
+      <div>
+        <span class="label">Reading order</span>
+        <p class="small">Read for the thruster, not cover to cover. Chapters 1–3 and 7 (Hall thrusters) feed your sizing report, so finish them by mid-December. Hollow cathodes and plumes come during design. The ion-thruster chapters and flight systems are a skim before the design review. Each chapter is a checkbox in the sheet below.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-phases">
+    <div class="sec-head"><h2 id="h-phases">Phases &amp; gates</h2><span class="label">Tap a phase to jump</span></div>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-dl">
+    <div class="sec-head"><h2 id="h-dl">Hard deadlines</h2><span class="label">Outside dates you don't control</span></div>
+    <div class="panel" id="deadlines"></div>
+    <div class="callout">
+      <p><b>Purdue:</b> Zucrow Labs mostly does rocket, combustion and hypersonics work. Electric propulsion at Purdue lives in AAE's Electric Propulsion and Plasma Laboratory (EPPL), run by Prof. Alexey Shashurin. Purdue AAE also requires a faculty member to commit as your PhD advisor before admission, so contacting EPPL early matters.</p>
+      <p><b>GPA:</b> Purdue AAE strongly recommends a 3.25 for MS admission and a 3.5 for PhD. At 3.3 you clear the MS bar. Strong grades in the next three semesters, plus the research record, make the PhD case.</p>
+      <p><b>GRE:</b> Georgia Tech AE lists it as optional. Purdue AAE only waives it for its own grads and people with 3+ years of industry experience, so plan on taking it.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-req">
+    <div class="sec-head"><h2 id="h-req">SpaceX posting coverage</h2><span class="label">EP Engineer, Mechanical · Starlink</span></div>
+    <p class="small" style="max-width:65ch">Every qualification from the posting, with the tasks that cover it. Status updates as you check tasks off. The responsibilities are covered by the mapping table in your project plan PDF.</p>
+    <div class="panel" id="reqs"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-sheet">
+    <div class="sec-head"><h2 id="h-sheet">Task sheet</h2>
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="open" aria-pressed="false">Open</button>
+        <button class="chip" data-f="key" aria-pressed="false">Gates &amp; deadlines</button>
+      </div>
+    </div>
+    <div id="sheet" class="sec"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-src">
+    <div class="sec-head"><h2 id="h-src">Sources</h2></div>
+    <div class="src">
+      <a href="https://grad.gatech.edu/degree-programs/aerospace-engineering">Georgia Tech Aerospace Engineering graduate program (deadlines, GRE)</a>
+      <a href="https://engineering.purdue.edu/AAE/academics/graduate/admproced/">Purdue AAE graduate admissions procedures</a>
+      <a href="https://www.purdue.edu/academics/ogsps/admissions/gradrequirements/westlafayette/aeronautics-and-astronautics/">Purdue AAE admission requirements</a>
+      <a href="https://engineering.purdue.edu/EPPL">Purdue EPPL</a>
+      <a href="https://hpepl.ae.gatech.edu/">Georgia Tech HPEPL</a>
+      <a href="https://www.nsf.gov/funding/opportunities/grfp-nsf-graduate-research-fellowship-program/nsf26-526/solicitation">NSF GRFP solicitation (FY2027 cycle)</a>
+      <a href="https://www.aiaa.org/StudentConferences/">AIAA regional student conferences</a>
+      <a href="https://job-boards.greenhouse.io/spacex/jobs/8925513002">SpaceX: Electric Propulsion Engineer, Mechanical (Starlink)</a>
+      <a href="https://sure.gatech.edu/">Georgia Tech SURE</a>
+      <a href="https://engineering.purdue.edu/Engr/Research/EURO/students/about-SURF/prospectiveSURFApplicants">Purdue SURF for prospective applicants</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const PHASES=[
+ {id:"p0",name:"0 · Learn & size",start:"2026-11-03",end:"2026-12-31",gate:"Sizing report, every number justified"},
+ {id:"p1",name:"1 · Design",start:"2027-01-01",end:"2027-03-31",gate:"PDR-style design review with PIs"},
+ {id:"p2",name:"2 · Build",start:"2027-04-01",end:"2027-05-16",gate:"Leak-tight feed, calibrated stand, B-field matches model"},
+ {id:"p3",name:"3 · Summer research",start:"2027-05-17",end:"2027-08-22",gate:"Summer at HPEPL or EPPL, design updated"},
+ {id:"p4",name:"4 · First ignition",start:"2027-08-23",end:"2027-12-31",gate:"Stable argon discharge"},
+ {id:"p5",name:"5 · Performance",start:"2028-01-01",end:"2028-05-15",gate:"Paper submitted, portfolio sheet"}
+];
+// k: task | read | gate | due     est: date is estimated from last cycle
+const T=[
+ // Phase 0
+ ["p0","r-ch1","2026-11-08","read","G&K Ch. 1 Introduction","You're on p. 20. Finish the chapter this week."],
+ ["p0","t-pi","2026-11-08","task","Email Dr. Boymelgreen & Dr. Schiffbauer about FIU vacuum chambers","Ask: which chambers exist, base pressure, pumping speed, and whether you could test there. Vacuum access is the #1 risk."],
+ ["p0","r-ch2","2026-11-15","read","G&K Ch. 2 Thruster Principles","Thrust, Isp, efficiency definitions you'll use in Phase 5."],
+ ["p0","t-shop","2026-11-15","task","Sign up for FIU machine shop training","Lathe and mill certification is needed by Phase 2."],
+ ["p0","t-rec","2026-11-15","task","Ask a PI for a recommendation letter for SURE and SURF","Dr. Boymelgreen or Dr. Schiffbauer, who know your STEP work. Both programs need one faculty letter and Purdue's priority deadline is Jan 15, so ask now with a one-page summary."],
+ ["p0","t-mich","2026-11-22","task","Read Michigan paper (Eckhaus et al.)","Pull their power, voltage, flow, channel size and magnet layout into one table."],
+ ["p0","t-aiaa","2026-11-22","task","Join AIAA as a student member","Required to submit to the Region II student conference in February."],
+ ["p0","r-ch3","2026-11-29","read","G&K Ch. 3 Basic Plasma Physics","Gyroradius, Debye length, collisions. Two weeks; it's dense."],
+ ["p0","t-andr","2026-11-29","task","Read Andrenucci scaling laws; build a scaling script","Python or spreadsheet that scales a reference thruster to 200 W."],
+ ["p0","t-calpoly","2026-12-06","task","Read Cal Poly design (McGrail & Parker)","Compare their 3 cm, <10 sccm choices against your chamber limits."],
+ ["p0","t-ksc","2026-12-06","task","Ask NASA Kennedy and SHPE contacts about chamber access","One short message each."],
+ ["p0","t-shash","2026-12-06","task","Email Prof. Shashurin (Purdue EPPL) about SURF 2027","Attach the one-page project summary. Ask whether EPPL hosts SURF students and how to request his lab in the application."],
+ ["p0","t-walker0","2026-12-06","task","Email Prof. Walker (GT HPEPL) about SURE 2027","Same summary. Ask whether HPEPL hosts SURE students this summer."],
+ ["p0","t-irec","2026-12-13","task","Confirm IREC 2027 dates with FIU SEDS","The competition has historically been in June, which overlaps SURE and SURF. Plan a payload handoff before you apply."],
+ ["p0","r-ch7","2026-12-13","read","G&K Ch. 7 Hall Thrusters","Skip ahead to this one. It's the core of your sizing report."],
+ ["p0","t-targets","2026-12-13","task","Pick targets: power, discharge voltage, argon flow, channel diameter","Check electron gyroradius ≪ channel ≪ ion gyroradius in your script."],
+ ["p0","t-olin","2026-12-20","task","Read Olin paper (Oh et al.)","Treat it as a lab notebook: materials, SmCo + iron shunt, hot filament."],
+ ["p0","t-surf","2026-12-20","task","Draft the Purdue SURF application","CV or resume, unofficial transcript, and your letter request confirmed."],
+ ["p0","t-fund","2026-12-20","task","Draft a budget and pick funding routes","OURS scholarship, FIU undergrad research grant, PIs' lab budget, used equipment."],
+ ["p0","t-vac","2026-12-31","task","Decide the vacuum path","At least one real lead (FIU chamber or partner lab), or commit to Plan B/C."],
+ ["p0","g0","2026-12-31","gate","GATE 0 · 5–10 page sizing report","Every number justified and traced to a source or calculation."],
+ // Phase 1
+ ["p1","t-port","2027-01-03","task","Add a Hall thruster sheet to walter-gnerre.github.io","Next in the propulsion track after S-04, labeled in progress, with your sizing numbers and this roadmap. Live before SURF reviewers look."],
+ ["p1","t-femm","2027-01-10","task","FEMM tutorials","Then start your own magnetic circuit."],
+ ["p1","t-gdt","2027-01-10","task","Start a GD&T (ASME Y14.5) course","Apply it to every drawing from here on. By Jan 2028 that's a year of GD&T."],
+ ["p1","d-surf","2027-01-15","due","Purdue SURF priority deadline","Non-Purdue students must apply by this date for the travel subsidy. Program Jun 7–Jul 30, $6,500 stipend."],
+ ["p1","t-mag","2027-01-24","task","Magnetic circuit v1 in FEMM","SmCo magnets, iron pole pieces; radial B peak near channel exit."],
+ ["p1","r-ch6","2027-01-24","read","G&K Ch. 6 Hollow Cathodes","Context for why you're starting with a hot filament."],
+ ["p1","t-abs","2027-01-31","task","Draft AIAA abstract: design of a 200 W argon Hall thruster","A design paper is fair game. Get your AIAA branch faculty advisor to approve it."],
+ ["p1","d-abs27","2027-02-05","due","AIAA Region II abstract due","Conference Apr 5–6, 2027 at Mississippi State."],
+ ["p1","t-chan","2027-02-07","task","Design BN channel, anode and gas distributor in SolidWorks","Evenly spaced distributor holes; stainless anode."],
+ ["p1","t-sure","2027-02-07","task","Write the GT SURE statement of interest","Up to 2,000 characters. One thread: STEP thrust data → SDL in-orbit thrust measurement → this Hall thruster → why HPEPL."],
+ ["p1","t-cath","2027-02-14","task","Design the hot-filament cathode","Filament material, heater supply, mounting and isolation."],
+ ["p1","d-sure","2027-02-15","due","GT SURE application deadline","Program May 23–Jul 30, 2027. Decisions by Apr 1."],
+ ["p1","t-therm","2027-02-21","task","Thermal FEA: magnets, channel, anode","Confirm SmCo stays under its temperature limit."],
+ ["p1","r-ch8","2027-02-21","read","G&K Ch. 8 Ion and Hall Thruster Plumes","Background for the optional Faraday probe."],
+ ["p1","t-feed","2027-02-28","task","Feed system P&ID and BOM","Regulator → MFC → shutoff valve → HV isolator → thruster and cathode. Include pressure-drop and flow calculations."],
+ ["p1","d-man27","2027-03-05","due","AIAA Region II manuscript due","Up to 11 pages, AIAA template."],
+ ["p1","t-stand","2027-03-07","task","Design the torsional thrust stand","Flexure pivots, LVDT or laser sensor, damping, calibration method."],
+ ["p1","t-flexfea","2027-03-07","task","Structural FEA of the thrust-stand flexures (ANSYS)","Stiffness and stress at max deflection."],
+ ["p1","r-ch45","2027-03-14","read","G&K Ch. 4–5 Ion thrusters (skim)",""],
+ ["p1","t-dwg","2027-03-14","task","GD&T drawings for every machined part",""],
+ ["p1","t-shopdone","2027-03-15","task","Machine shop certification complete",""],
+ ["p1","t-order","2027-03-21","task","Order long-lead parts","SmCo magnets, boron nitride, MFC, power supplies, fittings."],
+ ["p1","r-ch9","2027-03-28","read","G&K Ch. 9 Flight Ion and Hall Thrusters (skim)","Pairs with the AEPS paper."],
+ ["p1","g1","2027-03-31","gate","GATE 1 · Design review with your PIs","Run it like a PDR: requirements, analysis, drawings, risks, budget."],
+ // Phase 2
+ ["p2","d-conf27","2027-04-05","due","Present at AIAA Region II (Apr 5–6)","Your design paper, in front of judges and industry."],
+ ["p2","t-accept","2027-04-04","task","SURE and SURF decisions: accept one","SURE decides by Apr 1. SURF doesn't allow other summer programs at the same time."],
+ ["p2","t-pole","2027-04-11","task","Machine iron pole pieces and magnetic circuit parts","BN channel should already be on order from March."],
+ ["p2","t-anode","2027-04-18","task","Machine anode and gas distributor",""],
+ ["p2","t-gauss","2027-04-25","task","Assemble magnetic circuit; map B with a gaussmeter","Overlay measured vs FEMM."],
+ ["p2","t-feedbuild","2027-04-25","task","Build the feed system and leak-check it","Swagelok make-up, every joint checked."],
+ ["p2","t-standbuild","2027-05-02","task","Build thrust stand frame, flexures and sensor mount","Finals are around here. Build in small sessions."],
+ ["p2","t-cathbuild","2027-05-09","task","Build the cathode and bench-check the heater circuit",""],
+ ["p2","t-cal","2027-05-09","task","Calibrate the stand with known forces (Python)","Record resolution in mN."],
+ ["p2","d-step","2027-04-30","due","STEP thermal-vacuum test at NASA Kennedy","Exact April date TBD. It lands in the middle of your build month, so block those days early.",1],
+ ["p2","g2","2027-05-16","gate","GATE 2 · Leak-tight feed, calibrated stand, measured B matches model","Tight because SURE starts May 23. Anything unfinished moves to late August, not into the summer."],
+ // Phase 3
+ ["p3","t-nb1","2027-06-13","task","Research notebook: first weeks","Learn their chamber, diagnostics and safety process. Note what you'd change in your design."],
+ ["p3","t-gre","2027-06-27","task","Start GRE prep","Purdue AAE expects it. An hour on weeknights is enough."],
+ ["p3","t-host","2027-07-11","task","Ask your summer mentor about testing your thruster there this fall","The biggest risk in the plan is vacuum access. This is the best shot at solving it."],
+ ["p3","t-grfp","2027-07-25","task","Draft NSF GRFP statements","Personal statement and research plan. Your summer lab is a natural fit for the plan."],
+ ["p3","t-sym","2027-07-29","task","Present at the program's closing symposium","Reuse the slides in grad interviews."],
+ ["p3","t-recs","2027-08-08","task","Ask 3 recommenders","Your two FIU PIs plus your summer research advisor."],
+ ["p3","t-proc","2027-08-15","task","Draft the test procedure; lock a chamber date","Pump-down, cathode heat-up, gas flow, voltage ramp, safe shutdown."],
+ ["p3","t-nb3","2027-08-22","task","Fold summer lessons into the design",""],
+ // Phase 4
+ ["p4","t-slip","2027-08-29","task","Finish any Phase 2 work that slipped","Two weeks of buffer before the chamber campaign."],
+ ["p4","t-signoff","2027-08-29","task","Faculty advisor signs off the test procedure",""],
+ ["p4","t-hv","2027-09-05","task","HV safety training done; second trained person lined up","Interlocks, grounding stick, lockout/tagout. Never test alone."],
+ ["p4","t-walker","2027-09-12","task","Follow up with Prof. Walker (HPEPL) and Prof. Shashurin (EPPL)","Share your ignition plan and ask about funded Fall 2028 openings. Purdue PhD admission needs an advisor's commitment."],
+ ["p4","t-cold","2027-09-19","task","Pump-down and cold-flow checkout (no HV)",""],
+ ["p4","t-hot","2027-09-26","task","Cathode heat-up in vacuum",""],
+ ["p4","d-gre","2027-09-30","due","GRE taken","Leaves time to send scores before Dec 1."],
+ ["p4","t-ign","2027-10-03","task","First ignition attempt on argon",""],
+ ["p4","t-iv","2027-10-17","task","Discharge current vs voltage sweep; watch for oscillations","Write a root-cause note for every failed try."],
+ ["p4","d-grfp","2027-10-22","due","NSF GRFP Engineering deadline","Estimated from this year's Oct 22 date. Confirm when the new solicitation posts.",1],
+ ["p4","g4","2027-10-31","gate","GATE 4 · Stable argon discharge","The result your applications lead with."],
+ ["p4","t-sop","2027-11-07","task","Statements of purpose, built around the ignition result",""],
+ ["p4","t-cv","2027-11-14","task","Update CV and portfolio sheet with ignition data",""],
+ ["p4","t-spacex","2027-11-14","task","Apply to SpaceX Starlink EP roles","Internships count toward the posting's 1 year of industry experience. Check the careers page monthly from September."],
+ ["p4","d-purdue","2027-12-01","due","Purdue AAE application (funding consideration)","Final deadline is Mar 30, but funding goes to Dec 1 applicants first.",1],
+ ["p4","d-gt","2027-12-01","due","Georgia Tech AE application (aid consideration)","Was Dec 2 for Fall 2025; final deadline in March. Confirm the Fall 2028 date.",1],
+ // Phase 5
+ ["p5","t-thrust","2028-01-16","task","Measure thrust on your stand",""],
+ ["p5","t-isp","2028-01-30","task","Compute Isp = F/(ṁ·g₀) and anode efficiency η = F²/(2ṁP)","With uncertainty bars."],
+ ["p5","d-abs28","2028-02-05","due","AIAA Region II abstract (2028)","Estimated from the 2027 date.",1],
+ ["p5","t-sql","2028-02-13","task","Log every test run in a SQL database; build a Metabase dashboard","Covers the posting's SQL and Metabase line. SQLite plus a local Metabase install is enough."],
+ ["p5","t-faraday","2028-02-20","task","Optional: Faraday probe plume scan",""],
+ ["p5","t-weld","2028-03-19","task","Take a welding or fabrication course","Covers the welding part of the manufacturing line. Check FIU's shop or a community-college TIG class."],
+ ["p5","t-compare","2028-02-27","task","Compare results with Phase 0 predictions; explain the gaps",""],
+ ["p5","d-man28","2028-03-05","due","AIAA Region II manuscript (2028)","Estimated from the 2027 date.",1],
+ ["p5","g5","2028-04-15","gate","GATE 5 · Paper submitted and portfolio sheet done",""]
+].map(a=>({ph:a[0],id:a[1],d:a[2],k:a[3],t:a[4],n:a[5],est:!!a[6]}));
+
+// Posting qualifications: [group, requirement, how you cover it, linked task ids, fixed status (gap|later) or null]
+// [group, requirement, how the project covers it, linked task ids, fixed status (gap|later|have) or null, what you already have]
+const REQ=[
+ ["Basic","Bachelor's degree in an engineering discipline","FIU BSME, expected April 2028.",[],"later",""],
+ ["Basic","Experience with CAD and FEA software","SolidWorks for every part; FEMM magnetics; ANSYS thermal and flexure FEA; GD&T drawings.",["t-mag","t-chan","t-therm","t-flexfea","t-dwg"],null,"SolidWorks, Siemens NX, Fusion 360 and ANSYS on your resume; the Raptor V3 turbopump model."],
+ ["Basic","1+ years of industry experience (internships and co-ops count)","Research summers don't count as industry. Apply to Starlink EP internships every fall, including during grad school.",["t-spacex"],"gap","About 3 months: the SDL internship (May–Jul 2026)."],
+ ["Preferred","Master's degree in engineering","MS or PhD at GT HPEPL or Purdue EPPL. Applications go out Dec 1, 2027.",[],"later",""],
+ ["Preferred","3+ years of professional mechanical design and analysis","Comes after grad school. The project and grad research build the base.",[],"later",""],
+ ["Preferred","Hands-on design, build and test of electric or chemical propulsion","The whole project, gate by gate.",["g1","g2","g4","g5"],null,"STEP: 20+ evaporation tests feeding a ~1 mN thrust estimate; a NAR Level 1 rocket you built and flew."],
+ ["Preferred","Full product lifecycle in a high-rate production environment","A solo prototype can't show this. Keep a design-for-manufacturing log of part-count cuts; get production exposure through an internship.",["t-dwg","t-spacex"],"gap",""],
+ ["Preferred","Fluid dynamics, finite element or related modeling","Feed-system pressure-drop and flow calculations; thermal FEA.",["t-feed","t-therm"],null,""],
+ ["Preferred","Pressurized components: valves, regulators, tubes, pipes","Regulator, mass flow controller, valves, Swagelok tubing, leak checks.",["t-feed","t-feedbuild"],null,""],
+ ["Preferred","Structural and electromagnetic FEA","FEMM magnetic circuit; ANSYS flexures and channel.",["t-mag","t-flexfea","t-therm"],null,""],
+ ["Preferred","1+ years of GD&T","Course in January 2027, then every drawing. A full year by January 2028.",["t-gdt","t-dwg"],null,""],
+ ["Preferred","Python and MATLAB; familiarity with SQL and Metabase","Scaling, calibration and performance scripts; a SQL test log with a Metabase dashboard.",["t-andr","t-cal","t-isp","t-sql"],null,"Python and C++ on your resume. MATLAB isn't listed yet; use it for one Phase 5 analysis."],
+ ["Preferred","Leading mechanical design of operation-critical parts, with structures and fluids calculations","You own the thruster, thrust stand and feed system end to end.",["t-chan","t-stand","t-flexfea","t-feed"],null,""],
+ ["Preferred","Manufacturing: CNC milling and turning, welding, casting, additive; DFM/DFA","Shop certification, machining your parts, 3D-printed fixtures, a welding course. Casting isn't covered; know the basics for interviews.",["t-shopdone","t-pole","t-anode","t-weld"],null,"Additive and composites: the fiberglass airframe laid up over a 3D-printed support; hand-fabricated STEP evaporators."],
+ ["Other","U.S. person under ITAR (citizen, national, permanent resident, refugee or asylee)","Also makes you eligible for GT SURE and the NSF GRFP.",[],"have","U.S. citizen."],
+ ["Other","Long hours and weekends around mission-critical milestones","Your gates are your milestones. The ignition campaign will be a preview.",[],null,""]
+];
+function reqStatus(r){
+  const ids=r[3], fixed=r[4];
+  const dn=ids.filter(isDone).length;
+  if(fixed==='have')return['done','Covered'];
+  if(ids.length&&dn===ids.length)return['done','Covered'];
+  if(fixed==='gap')return['gap','Gap'];
+  if(dn>0)return['prog',dn+'/'+ids.length+' done'];
+  if(fixed==='later')return['later','Later'];
+  return['plan',ids.length?'Planned':'—'];
+}
+const BOOK_TOTAL=493, BOOK_START={page:20,date:"2026-11-03"}, BOOK_END="2027-03-28";
+const IGN="2027-10-31", GRAD="2027-12-01";
+
+let state={}, page=20, filter="all", mode="loading", db=null;
+try{ filter=localStorage.getItem("ep-filter")||"all" }catch(e){}
+
+const $=s=>document.querySelector(s);
+const D=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())})();
+const days=(a,b)=>Math.round((b-a)/864e5);
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=s=>{const d=D(s);return MON[d.getMonth()]+" "+String(d.getDate()).padStart(2,"0")};
+const isDone=id=>!!(state[id]&&state[id].done);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const CHECK='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke-width="2"/></svg>';
+function rowHTML(x){
+  const done=isDone(x.id), late=!done && D(x.d)<today;
+  const tags=[];
+  if(x.k==="gate")tags.push('<span class="tag gate">Gate</span>');
+  if(x.k==="due")tags.push('<span class="tag due">Deadline</span>');
+  if(x.k==="read")tags.push('<span class="tag read">Reading</span>');
+  if(x.est)tags.push('<span class="tag est">Est. date</span>');
+  if(late)tags.push('<span class="tag late">Overdue</span>');
+  return `<div class="row k-${x.k}${done?" done":""}${late?" overdue":""}">
+    <button class="chk" role="checkbox" aria-checked="${done}" data-id="${x.id}" aria-label="${esc(x.t)}">${CHECK}</button>
+    <span class="date">${fmt(x.d)}</span>
+    <div class="body"><span class="title">${esc(x.t)}</span>${x.n?`<span class="note">${esc(x.n)}</span>`:""}${tags.length?`<div class="tags">${tags.join("")}</div>`:""}</div>
+  </div>`;
+}
+
+function render(){
+  $("#today").textContent=MON[today.getMonth()]+" "+today.getDate()+", "+today.getFullYear();
+  const total=T.length, done=T.filter(x=>isDone(x.id)).length;
+  $("#pct").innerHTML=Math.round(done/total*100)+"<small>% · "+done+"/"+total+"</small>";
+  const cur=PHASES.find(p=>today<=D(p.end))||PHASES[PHASES.length-1];
+  $("#curPhase").textContent=cur.name;
+  const di=days(today,D(IGN)), dg=days(today,D(GRAD));
+  $("#dIgn").innerHTML=(di>=0?di:0)+"<small> days</small>";
+  $("#dGrad").innerHTML=(dg>=0?dg:0)+"<small> days</small>";
+
+  // This week: overdue + due within 7 days
+  const wkEnd=new Date(today);wkEnd.setDate(wkEnd.getDate()+7);
+  $("#weekRange").textContent=fmt(iso(today))+" – "+fmt(iso(wkEnd));
+  const over=T.filter(x=>!isDone(x.id)&&D(x.d)<today).sort(byDate);
+  const wk=T.filter(x=>D(x.d)>=today&&D(x.d)<=wkEnd).sort(byDate);
+  let h="";
+  if(over.length)h+='<div class="sub">Overdue</div>'+over.map(rowHTML).join("");
+  if(wk.length)h+='<div class="sub">Due in the next 7 days</div>'+wk.map(rowHTML).join("");
+  if(!over.length&&!wk.length){
+    const next=T.filter(x=>!isDone(x.id)&&D(x.d)>wkEnd).sort(byDate).slice(0,3);
+    h='<div class="sub">Nothing due this week · next up</div>'+(next.length?next.map(rowHTML).join(""):'<div class="empty">Everything is checked off.</div>');
+  }
+  $("#week").innerHTML=h;
+
+  // Reading
+  const p=Math.max(0,Math.min(BOOK_TOTAL,page));
+  if(document.activeElement!==$("#page"))$("#page").value=p;
+  $("#pgBar").style.width=(p/BOOK_TOTAL*100)+"%";
+  const span=days(D(BOOK_START.date),D(BOOK_END)), el=Math.max(0,Math.min(span,days(D(BOOK_START.date),today)));
+  const pace=BOOK_START.page+(BOOK_TOTAL-BOOK_START.page)*el/span;
+  $("#pgPace").style.left=Math.min(99.5,pace/BOOK_TOTAL*100)+"%";
+  const left=BOOK_TOTAL-p, wksLeft=Math.max(1,days(today,D(BOOK_END))/7);
+  $("#pgNote").textContent=left<=0?"Finished. Keep it as your reference.":
+    `${Math.round(p/BOOK_TOTAL*100)}% read. About ${Math.ceil(left/wksLeft)} pages a week finishes the book by the Mar 28 design review. The black tick is where steady pace would put you today.`;
+
+  // Phase strip
+  $("#strip").innerHTML=PHASES.map(ph=>{
+    const xs=T.filter(x=>x.ph===ph.id), dn=xs.filter(x=>isDone(x.id)).length;
+    return `<button class="ph${ph===cur?" now":""}" data-jump="${ph.id}">
+      <span class="label">${fmt(ph.start)} – ${fmt(ph.end)}${ph.end.slice(0,4)!==ph.start.slice(0,4)?" "+ph.end.slice(0,4):" "+ph.start.slice(0,4)}</span>
+      <h3>${ph.name}</h3>
+      <div class="bar"><i style="width:${dn/xs.length*100}%"></i></div>
+      <span class="label">${dn}/${xs.length} done</span>
+      <span class="gate">${esc(ph.gate)}</span></button>`}).join("");
+
+  // Deadlines
+  $("#deadlines").innerHTML=T.filter(x=>x.k==="due").sort(byDate).map(x=>{
+    const n=days(today,D(x.d)), done=isDone(x.id);
+    return `<div class="dl"><div class="when">${fmt(x.d)} ${x.d.slice(0,4)}<small>${done?"done":n<0?"passed":n+" days"}${x.est?" · est.":""}</small></div><div class="body"><span class="title">${esc(x.t)}</span>${x.n?`<span class="note">${esc(x.n)}</span>`:""}</div></div>`}).join("");
+
+  // Posting coverage
+  const byId=Object.fromEntries(T.map(x=>[x.id,x]));
+  let rh="",lastG="";
+  REQ.forEach(r=>{
+    if(r[0]!==lastG){lastG=r[0];rh+=`<div class="sub">${r[0]==="Other"?"Other requirements":r[0]+" qualifications"}</div>`}
+    const [cls,txt]=reqStatus(r);
+    const links=r[3].map(id=>byId[id]?(isDone(id)?"✓ ":"")+byId[id].t.replace(/^GATE (\d) · .*/,"Gate $1"):"").filter(Boolean);
+    rh+=`<div class="req"><span class="pill ${cls}">${txt}</span><div class="body"><span class="title">${esc(r[1])}</span><span class="note">${esc(r[2])}</span>${r[5]?`<span class="note"><b>Already:</b> ${esc(r[5])}</span>`:""}${links.length?`<span class="links">${esc(links.join(" · "))}</span>`:""}</div></div>`;
+  });
+  $("#reqs").innerHTML=rh;
+
+  // Sheet
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===filter));
+  $("#sheet").innerHTML=PHASES.map(ph=>{
+    let xs=T.filter(x=>x.ph===ph.id).sort(byDate);
+    if(filter==="open")xs=xs.filter(x=>!isDone(x.id));
+    if(filter==="key")xs=xs.filter(x=>x.k==="gate"||x.k==="due");
+    const all=T.filter(x=>x.ph===ph.id), dn=all.filter(x=>isDone(x.id)).length;
+    let body="", lastM="";
+    xs.forEach(x=>{const m=x.d.slice(0,7);if(m!==lastM){lastM=m;const d=D(x.d);body+=`<div class="sub">${MON[d.getMonth()]} ${d.getFullYear()}</div>`}body+=rowHTML(x)});
+    if(!xs.length)body='<div class="empty">Nothing here for this filter.</div>';
+    return `<div class="panel phase-block" id="ph-${ph.id}"><div class="phase-title"><h3>Phase ${ph.name}</h3><span class="label">${dn}/${all.length} done</span></div><div class="rows">${body}</div></div>`}).join("");
+}
+function byDate(a,b){return a.d<b.d?-1:a.d>b.d?1:0}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+
+function setSync(text,warn){const s=$("#sync");s.textContent=text;s.classList.toggle("warn",!!warn)}
+
+// Writes: one at a time per document
+const chains={};
+function write(path,data){
+  if(mode==="local"){saveLocal();return}
+  if(!db)return;
+  chains[path]=(chains[path]||Promise.resolve()).then(()=>db.doc(path).set(data)).catch(e=>{
+    setSync(e&&e.code==="invalid_argument"?"You can view this tracker but not change it.":"Couldn't save that change. Check your connection and try again.",true);
+  });
+}
+function saveLocal(){try{localStorage.setItem("ep-state",JSON.stringify({state,page}))}catch(e){}}
+function loadLocal(){try{const v=JSON.parse(localStorage.getItem("ep-state")||"null");if(v){state=v.state||{};page=v.page??20}}catch(e){}}
+
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".chk");
+  if(c){const id=c.dataset.id, v=!isDone(id);state={...state,[id]:{done:v,at:v?iso(today):null}};render();write("progress/"+id,{done:v,at:v?iso(today):null});return}
+  const f=e.target.closest(".chip");
+  if(f){filter=f.dataset.f;try{localStorage.setItem("ep-filter",filter)}catch(e){}render();return}
+  const j=e.target.closest("[data-jump]");
+  if(j){if(filter!=="all"){filter="all";render()}document.getElementById("ph-"+j.dataset.jump).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}
+});
+$("#page").addEventListener("change",e=>{
+  const v=Math.max(0,Math.min(BOOK_TOTAL,parseInt(e.target.value,10)||0));
+  if(v===page){render();return}
+  page=v;render();write("meta/reading",{page:v,at:iso(today)});
+});
+
+render();
+
+(async()=>{
+  try{db=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){db=null}
+  if(!db){mode="local";loadLocal();render();setSync("Progress is saved in this browser only.");return}
+  mode="db";
+  const timer=setTimeout(()=>setSync("Can't reach your saved progress yet. Changes will sync when it connects.",true),10000);
+  db.collection("progress").onSnapshot(snap=>{
+    const s={};snap.docs.forEach(d=>{if(d.exists)s[d.id]=d.data()});state=s;
+    if(!snap.metadata.fromCache){clearTimeout(timer);setSync("Progress saved to your account. Open it on any device.")}
+    render();
+  },()=>{clearTimeout(timer);setSync("Saved progress isn't available right now.",true)});
+  db.doc("meta/reading").onSnapshot(d=>{if(d.exists){const v=d.data();if(typeof v.page==="number"){page=v.page;render()}}},()=>{});
+})();
+</script>
+
+</body>
+</html>
